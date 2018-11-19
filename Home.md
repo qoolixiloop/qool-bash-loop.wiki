@@ -101,7 +101,7 @@
 > Because there are already a lot of good pages covering the languages, I will provide you some links on my [python][1102], [java][802] and [c][502] repositories. And you will find some scripts and instruction on how to compile and run your code in your shell.
 > </details>
 
- 
+
 > #### Development in Bash, Vimscript, AWK, ...
 > <details> 
 > > <summary>📖 show more about old script languages </summary>
