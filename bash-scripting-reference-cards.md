@@ -2,7 +2,6 @@
 <h2 align="center"> 'BASH' Shell-and-Command-Language Reference-Cards </h2>
 
 
-
 ### 💖 Welcome Dear Friend!  
 > You are visiting the qoolixiloop **Bash Wiki**. Please read on, if you like to find out, how you can profit from it.  
 > Enjoy!  
@@ -10,13 +9,11 @@
 
 
 ### ⏳ TL;DR 
-> In case Bash is not used as the only programming language, switching to it 
-again, is easy if one either has an idetic memory or good reference cards at
-one's fingertips.  
+> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or good reference cards at one's fingertips. For all those not like Sheldon Cooper the next section might be a real game changer.  
 
 
 ### 📚 Reference Cards
-> The cards are based on the **Advanced Bash-Scripting Guide**, which can be downloaded from [TLDP][1] the Linux document project, or it may be found on many other webpages as well. The book is really good, but unfortunately, one of the most useful parts is buried in appendix B on page 793. That's why I decided to adapt the content so that it can be shared in GitHub Markdown tables. Please click the button below or try your Browser search to find what you are looking for.  
+> The cards are based on the **Advanced Bash-Scripting Guide**, which can be downloaded from [TLDP][1] the Linux document project, or it may be found on many other web sites as well. The book is really good, but unfortunately, one of the most useful parts is buried in appendix B on page 793. That's why I decided to adapt the content so that it can be shared in GitHub's Markdown tables. Please click the button below and open the chapter you are interested in. Once the table or tables are open the Browser's search function can be used, to support you in finding, what you are looking for.  
 >
 > <details>
 > <summary>📖  show bash reference cards </summary>
@@ -247,7 +244,6 @@ one's fingertips.
 > </details>
 
 
-
 ### 💻 About me
 > My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
 >
@@ -308,7 +304,7 @@ one's fingertips.
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 25. Nov. 2018  
 
 
 
