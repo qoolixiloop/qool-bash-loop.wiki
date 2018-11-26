@@ -43,7 +43,7 @@
 >
 > The script is a work in progress and I use it to **build my web pages on GitHub**. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step what I want it to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories simultaneously.  
 > The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. To make that work, I wrote a small **parser in AWK language**, that searches for the keywords help or doc and then writes out the help or doc text into the shell, which I wrote for each task. In order to have more flexibility for certain tasks, I can call the script with options and local or global variables. To make that work, I implemented a **command-line-options parser**.  
-> In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
+> In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, working with **strings and substrings**, **construct, print and loop through arrays**, using **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
 >
 > Now, I hope this was not too long to read and you are even more curious about
 > what comes in the next sections.  
@@ -55,17 +55,20 @@
 
 
 ### 📚 The Bash Script
->
+> All images were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]
 > <details>
 > <summary>📖  tell me more about the script </summary>
 > 📚
 >
 > #### Framework Overview 
->
+> The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities the script is intended for. The **third part** consists of the `main()` function. The different tasks the script can be started with, are placed within mutually exclusive predicates of a `case statement`. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into a wrapper function within the first two parts. The **fourth part** consists of boilerplate code, which transform Bash in a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.
+
+That's it! The next section discussed the framework related functions. You are going to learn, how AWK can be used to create a `--help` or `--doc` option and how options from command line calls can be extracted and used to change global variable and the control flow.
 > <details>
-> <summary>📖  show me the framework overview </summary>
+> <summary>📖  show me the framework overview image </summary>
 > 📚
 >
+> ![Bash script overview][1]
 >
 > 📚
 > </details>
@@ -218,6 +221,17 @@ qoolixiloop, 23. Nov. 2018
 
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
+[1]: pictures/Bash_sed_and_git_to_all_repos_overview.png
+[2]: pictures/Bash_sed_and_git_to_all_repos_func_1.png
+[3]: pictures/Bash_sed_and_git_to_all_repos_func_2.png
+[4]: pictures/Bash_sed_and_git_to_all_repos_func_3.png
+[5]: pictures/Bash_sed_and_git_to_all_repos_func_4.png
+[6]: pictures/Bash_sed_and_git_to_all_repos_func_5.png
+[7]: pictures/Bash_sed_and_git_to_all_repos_func_6.png
+[8]: pictures/Bash_sed_and_git_to_all_repos_func_7.png
+[9]: pictures/Bash_sed_and_git_to_all_repos_func_8.png
+[10]: pictures/Bash_sed_and_git_to_all_repos_func9.png
+[50]: https://carbon.now.sh
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
