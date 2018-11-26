@@ -244,6 +244,23 @@
 > </details>
 
 
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Bash Code: Scripts to download][401]  
+> [Bash Wiki: Home][402]  
+> [Bash Wiki: Learning Bash from example][403]  
+> [Bash Wiki: Small Bash Framework and Template][404]  
+> [Bash Wiki: Bash Cheet-Sheet][405]  
+>
+> 🌎 
+> </details>
+
+
 ### 💻 About me
 > My name is Roland Benz, I live in Zurich, Switzerland and decided spontaneously to dedicate my time and knowledge to some projects on GitHub. By clicking the button below you will get all the necessary information with respect to hiring and donations.
 >

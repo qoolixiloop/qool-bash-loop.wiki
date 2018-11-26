@@ -3,12 +3,36 @@
 coming soon
 
 
+### 💖 Welcome Dear Friend!  
+> You are visiting the qoolixiloop **Bash Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> Enjoy!  
+> :sparkles:
+
+
+### ⏳ TL;DR 
+> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like Sheldon Cooper this Wiki page might be a real game changer.  
 
 
 
 
 
 
+
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Bash Code: Scripts to download][401]  
+> [Bash Wiki: Home][402]  
+> [Bash Wiki: Learning Bash from example][403]  
+> [Bash Wiki: Bash Cheet-Sheet][405]  
+> [Bash Wiki: Bash Reference-Cards][406]  
+>
+> 🌎 
+> </details>
 
 
 ### 💻 About me
