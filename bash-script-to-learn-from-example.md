@@ -42,7 +42,7 @@
 > ⏳
 >
 > The script is a work in progress and I use it to **build my web pages on GitHub**. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step what I want it to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories simultaneously.  
-> The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. To make that work, I wrote a small **parser in AWK language**, that searches for the keywords help or doc and then writes out the help or doc text into the shell, which I wrote for each task.  
+> The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. To make that work, I wrote a small **parser in AWK language**, that searches for the keywords help or doc and then writes out the help or doc text into the shell, which I wrote for each task. In order to have more flexibility for certain tasks, I can call the script with options and local or global variables. To make that work, I implemented a **command-line-options parser**.  
 > In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
 >
 > Now, I hope this was not too long to read and you are even more curious about
@@ -54,8 +54,84 @@
 > </details>
 
 
-
-
+### 📚 The Bash Script
+>
+> <details>
+> <summary>📖  tell me more about the script </summary>
+> 📚
+>
+> #### Framework Overview 
+>
+> <details>
+> <summary>📖  show me the framework overview </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+> #### The Framework Functions
+>
+> <details>
+> <summary>📖  show me the framework functions </summary>
+> 📚
+> 
+> ##### Command-Line-Options extraction
+>
+> <details>
+> <summary>📖  show me how to extract command line options </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+> ##### Doc- and Help Parser
+> 
+> <details>
+> <summary>📖  show me how AWK can create Bash Docs </summary>
+> 📚
+>
+>
+> </details>
+>
+> 📚
+> </details>
+> 
+>
+> #### The User defined Functions
+>
+> <details>
+> <summary>📖  show me some useful user defined functions </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+> #### The Main() Function 
+>
+> <details>
+> <summary>📖  show me how to structure the tasks in the main() function </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+>
+>
+> #### The whole script in text form
+> After clicking the button below the whole script opens in text form and with some Markdown syntax highlighting. You may use it to search with your Browser's search function and copy/paste whatever you need for your own scripts.  
+>
+> <details>
+> <summary>📖  show summary for arrays </summary>
+> 📚
+>
+>
+> 📚
+> </details>
+> 📚
+> </details>
 
 
 ### 🌎 Links
