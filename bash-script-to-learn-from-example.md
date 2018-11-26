@@ -10,8 +10,29 @@ coming soon
 
 
 ### ⏳ TL;DR 
-> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like Sheldon Cooper this Wiki page might be a real game changer.  
-
+> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is only easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like Sheldon Cooper this Wiki page might be a real game changer.  
+> Please click the button below to see what you can learn from the content of this site.  
+> <details>
+> <summary> 📖  show more about the content of this site </summary>
+> ⏳
+>
+> ####  How the code is presented to work as a reference
+>
+> The main objective of this web page is to present Bash code in such a way, that it naturally becomes my personal first choice to come here, when I have a specific question, about how to do things I did in the past. For that reason I decided to use nicly highlighted pictures of my Bash code, to make it easy to read. And because code is usually not easy to read, there is a lot of text, describing what the script, its fuctions and the used language constructs do. But because it should also be searchable with the Browser search function, the whole code is also placed in its original text form with search tags at the end of this site.  
+>
+> #### Why using a huge Bash script 
+> The main problem when learning a language, with e.g. YouTube videos, is that one is suddenly drawn into the details and the big pitcure fades away. That's mainly the reason, why I wanted a simple framework containing a main() function, that is called, when the script is executed, and which is used to call all the functions, that are defined in the same script. That's nothing new, most languages are naturally designed to do it that way. What is less known, is that like in Python, a simple two liner is enough to make that also work in Bash scripts.  
+> The main problem with huge scripts though, is that they are not easy to scroll. The easy solution to that, and with the nice side effect of always having the big picture back with one keystroke, is to use folding.  
+> Folding allows to switch between the different levels of detail and it is also the way, I am going to present the code on this web page. At one click the big picture is shown and with another click one digs deeper into the details.  
+>
+> #### What is it used for and what can be learned from the Bash script
+> The script is a work in progress and I use it to build my web pages on GitHub. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step what I want to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories. The main tasks I can perform are the communication with Git and GitHub and pattern search and replace with SED. Because there is a growing number of tasks in the script, a Doc and a Help function are in place, which tell me, how to call a task and what it is doing. To make that work, I wrote a small parser in AWK, that searches for the keywords help or doc and then write out the help or doc texts I wrote for each task and function. 
+>
+> Now, I hope this was not too long to read and you are even more curious about
+> what comes in the next sections.
+>
+> ⏳
+> </details>
 
 
 
