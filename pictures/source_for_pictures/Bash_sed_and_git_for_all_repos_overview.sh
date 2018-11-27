@@ -5,8 +5,8 @@
 # Bash Script:  filename.sh
 # Framework:    my template
 # Syntax check: shellcheck
-# Autor:        Roland Benz
-# Date:         26.Nov.2018
+# Author:       Roland Benz
+# Date:         27.Nov.2018
 # -----------------------------------------------------------------------------
 
 #doc_begin---------------------------------------------------------------------
@@ -26,9 +26,9 @@ version() { }
 
 doc() { }
 
-generate_doc() { }
-
 ihelp() { }
+
+generate_doc() { }
 
 get_options() { }
 
@@ -98,6 +98,23 @@ git_all_steps_dirlist() { }
 
 function main() {
 
+  # ---------------------------------------------------------------------------
+  # Framework related tasks
+  #
+  # Purpose:
+  #   get_options(): parses the command line sting 
+  #                  reads passed option arguments and takes defined action:
+  #                   - prints doc, help or version info, if script is executed
+  #                     with ---doc, --help or --version options and exits.
+  #                   - prints debug info if script is run with --debug option
+  #                 $@: passes the command line arguments to the function
+  #
+  # TODO: adapt the function get_options() to your use case.
+  # ---------------------------------------------------------------------------
+ 
+  if ! get_options "$@"; then exit 1; fi
+  
+  
   #doc_begin_main; help_begin--------------------------------------------------
   # ---------------------------------------------------------------------------
   # main(): user related tasks
@@ -128,40 +145,39 @@ function main() {
   #doc_end_main; help_end------------------------------------------------------
 
   case "$START_AT_TASK" in
-    Task_1_checkpath|t1_checkpath|1_checkpath)
+    Task_1_checkpath)
       ;&
   
-    Task_2_home_md|t2_home_md|2_home_md)
+    Task_2_home_md)
       ;&
 
-    Task_2_readme_md|t2_readme_md|2_readme_md)
+    Task_2_readme_md)
       ;&
  
-    Task_3_git_repos|t3_git_repos|3_gr)
+    Task_3_git_repos)
       ;&
 
-    Task_3_git_diff_head|t3_git_diff_head|3_gdh)
+    Task_3_git_diff_head)
       ;&
  
-    Task_3_git_status|t3_git_status|3_gs)
+    Task_3_git_status)
       ;&
        
-    Task_3_git_add|t3_git_add|3_ga)
+    Task_3_git_add)
       ;&
  
-    Task_3_git_commit|t3_git_commit|3_gc)
+    Task_3_git_commit)
       ;&
        
-    Task_3_git_push|t3_git_push|3_gp)
+    Task_3_git_push)
       ;;
        
-    Task_4_git_all_steps|t4_git_all_steps|4_gall)
+    Task_4_git_all_steps)
       ;;
     *)
-      # Code 
       echo; echo "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<" 
       echo ">>> run with option: --task Task_{valid task name}"
-      echo ">>> to get list run with option: --help"
+      echo ">>> to get a list, run with option: --help"
       echo "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<"; echo
       ;;
   esac

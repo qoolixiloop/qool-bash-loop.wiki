@@ -2117,13 +2117,13 @@ function main() {
   # Purpose:
   #   get_options(): parses the command line sting 
   #                  reads passed option arguments and takes defined action:
-  #                   - prints doc or version strings if script is executed
-  #                     with ---doc or with --version options and exits script.
+  #                   - prints doc, help or version info, if script is executed
+  #                     with ---doc, --help or --version options and exits.
   #                   - prints debug info if script is run with --debug option
   #                 $@: passes the command line arguments to the function
   #                 $?: catches the return status of the last command.
   #
-  # TODO: adapt and improve the framework.
+  # TODO: adapt the function get_options() to your use case.
   # ---------------------------------------------------------------------------
   # Code
   if ! get_options "$@"; then exit 1; fi
