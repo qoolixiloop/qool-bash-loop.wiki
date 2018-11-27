@@ -111,10 +111,13 @@
 > 📚
 > 
 > ##### B.II.1) Command-Line-Options extraction and processing
->
 > <details>
 > <summary>📖  show me the command line options function </summary>
 > 📚
+>
+> To be able to extract command line argument efficiently, we need four ingredients. **First**, the array `$@`, which was passed to the function and is holding all the command line arguments. **Second**, `$1`, which is a reference to the first array element and as well as a `shift` operator, when called, shifts the next array element into `$1`. **Third**, a while loop, which loops through all the array elements, with `$#` Bash's way of making the number of array elements available to us. **Fourth**, a case statement, with mutually exclusive predicates. These predicates are your option flags, like --doc, --help, or --task.  
+> 
+> That's it! Now, please take a look at the function below and you will suddenly notice, how easy this is with Bash.  
 >
 > ![get options function][2]
 >
@@ -127,6 +130,12 @@
 > <summary>📖  show me the functions for help-, doc-, and version infos </summary>
 > 📚
 >
+> In the image below, you can see my three functions, which I use to print information on the sceen. The function `version()` contains a heredoc string, in which I put some text. The next two functions `doc()` and `ihelp()` just remove the two hyphens `--` from the option string and pass the strings `--doc` `doc` or `--help` `help` to the document parser. If you struggle to understand `${1##*-}` please press your Ctrl-key and click this link: [bash scripting reference cards][406]. This opens my Wiki page with Bash reference cards in a new Browser tab. In table B5 you see all of Bash's string, substring manipulations methods. So `${1   }` means work with function argument 1, `##` means cut away from left to right, and `*-` means until you reach any number of hyphens. This means, Bash uses only 7 symbols to cut out a substring.  
+>
+>In the last function `ihelp()`, I intentionally left my debug line to show you how I check, whether the control flow entered this function. I can switch this debug information on and off by setting the global variable `DEBUG` to `y`, when calling the script with the `--debug` option.
+>
+> That was easy, wasn't it? Now let take a look at the document parser in the next subsection.
+>
 > ![version doc help][3]
 >
 > 📚
@@ -137,6 +146,14 @@
 > <details>
 > <summary>📖  show me how AWK can create Bash Docs </summary>
 > 📚
+>
+> You might be surprised, but the whole document parser, which gathers and prints out doc- and help text, consists of one single call of an over 40 year old Unix command and language. If you would like to learn more about AWK, you can visit my [AWK Wiki Home page][301] (and as always, clicking the link while pressing the Ctrl-key, in order to open the site in a new Browser tab).  
+>
+> AWK gets the string doc or help, which we passed to the function as argument and prints out any text, which it finds beween the keywords doc_begin and doc_end or help_begin and help_end. I use those keywords throughout my script, whenever I comment a section, a function or a task, and which I want to be printed out by the parser.  
+>
+> Now, you might want to take a look at the image below. I suggest you start at line 31, which explains every line of the AWK command, which starts at line 53. This line is refered to by the comment as line 1.
+>
+>That's it! In the next subsection, I will show you how to easily implement some user interactions with predefined answers. And as a side effect you will learn, how to pass a function argument as a reference. If you do not know what that means, you certainly will in a few minutes.
 >
 > ![AWK doc and help parser][4]
 >
