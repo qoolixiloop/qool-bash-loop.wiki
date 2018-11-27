@@ -18,6 +18,8 @@ sed_in_files_md() {
   #   $7: sed options
   #   $8: sed separator
   #   how it works:  range sep pattern sep search sep replace sep options
+  #   $9: new wiki page url to append
+  #  
   # ---------------------------------------------------------------------------
   #doc_end---------------------------------------------------------------------
 
@@ -30,6 +32,7 @@ sed_in_files_md() {
   local replace="$6"
   local options="$7"
   local sep="$8"
+  local appendurl="$9"
 
 
   # temporary file: used for sed, and then moved

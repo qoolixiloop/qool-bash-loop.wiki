@@ -9,12 +9,29 @@
 
 
 ### ⏳ TL;DR 
-> Usually, **Bash** is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is only easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like Sheldon Cooper this Wiki page might be a real game-changer. Please click the button below to see what you can learn from the content of this site.  
+> Usually, **Bash** is only one of many programming languages Linux professionals use. Especially, if it is used only from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game-changer. Please click the button below to see what you can learn from the content of this site.  
 > <details>
 > <summary> 📖  show more about the content of this site </summary>
 > ⏳
 >
-> ####  How the code is presented to work as a reference
+> #### What the script is used for and what can be learned from it
+>
+> <details>
+> <summary> 📖  show me more about use cases and language constructs  </summary>
+> ⏳
+>
+> The script is a work in progress and I use it to **build my web pages on GitHub**. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step, what I want it to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories simultaneously.  
+>
+> The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. For that reason, I decided to write a small **parser in AWK language**, that searches for the keywords `help` or `doc` and then writes out the help or doc text, which I wrote for each task, into the open shell. And in order to have more flexibility for certain tasks, I can also call the script with options and local or global variables. To be able to do so, I had to implement a **command-line-options parser**.  
+>
+> In order to make all this work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, making use of **Regex** search patterns, working with **strings and cutting out substrings**, as well as the shell's data structure to **construct, print and loop through arrays**, using **for- and while-loops**, as well as **if- and case-statements**, and implemented many user interactions by **reading and writing text from and into the shell**. But I also implemented some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not, when it is sourced by another script.  
+>
+> Now, I hope this was not too long to read and you are even more curious about
+> what comes in the next sections.  
+> ⏳
+> </details>
+>
+> #### How the code is presented to work as a reference
 >
 > <details>
 > <summary> 📖  show me the website's main objective </summary>
@@ -30,53 +47,57 @@
 > <summary> 📖  show me the reason for this approach </summary>
 > ⏳
 >
-> A general problem when learning a language, with e.g. YouTube videos, is that one is suddenly drawn into the details and **the big pitcure** fades away. This is mainly the reason, why I wanted a **simple framework** containing a **main() function**, that is called, when the script is executed, and which is used to call all the functions, that are defined in the same script. That's nothing new, most languages are naturally designed to do it that way. What is less known, is that **like in Python**, a simple two liner is enough to make that also work in Bash scripts.  
+> A general problem when learning a language, e.g. with YouTube videos, is that one is suddenly drawn into the details and **the big pitcure** fades away. This is mainly the reason, why I wanted a **simple framework** containing a **main() function**, that is called, when the script is executed, and which is used to call all the functions, that are defined in the same script. That's nothing new, most languages are naturally designed to do it that way. What is less known, is that **like in Python**, a simple two liner is enough to make that also work in Bash scripts.  
+>
 > The main problem with **huge scripts** though, is that they are not easy to scroll. An effective solution to that, and with the nice side effect of always having the big picture back with one keystroke, is to use **folding**. Folding allows to switch between the different levels of detail and it is also the way, I am going to present the text and code on my web pages. At one click the big picture is shown and with another click one digs deeper into the details.  
 > ⏳
 > </details>
 >
-> #### What the script is used for and what can be learned from it
->
-> <details>
-> <summary> 📖  show me more about use cases and language constructs  </summary>
 > ⏳
 >
-> The script is a work in progress and I use it to **build my web pages on GitHub**. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step what I want it to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories simultaneously.  
-> The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. To make that work, I wrote a small **parser in AWK language**, that searches for the keywords help or doc and then writes out the help or doc text into the shell, which I wrote for each task. In order to have more flexibility for certain tasks, I can call the script with options and local or global variables. To make that work, I implemented a **command-line-options parser**.  
-> In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, making use of **Regex** search patterns, working with **strings and cutting out substrings**, **construct, print and loop through arrays**, using **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
->
-> Now, I hope this was not too long to read and you are even more curious about
-> what comes in the next sections.  
-> ⏳
-> </details>
->
-> ⏳
 > </details>
 
 
 ### 📚 The Bash Script
-> This section contains images and explanations as well as the code in text form to be able to make a text search with the Browser's search function.  
-> The first subsection **Framework Overview** may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
-> The second subsection **Framework Functions** is rather easy to understand
-> and especially the parts about processing the command-line-options and parsing the script for help and doc information is very useful and instructive.  
-> The third subsection **User defined Functions** is extremly easy with respect to the Git and GitHub part and rather challenging with respect to the SED and  GREP part. Both Unix command-line-utilities as well as their powerful alternative AWK are over 40 years old, but still widely used. You will probably recognize many of the same concepts in newer tools and languages.  
-> The fourth subsection covers the **Main()** function and is very easy to understand.  
-> And finally, the fifth subsection contains **the whole code in text form**.  
-> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]
+> This section contains my Bash script, which I use to automate frequent tasks for building my Markdown webpages on GitHub. I made nice images of most parts of my code and added a lot of explanations. There is also a button which opens the whole code in text form. It allows to make a text search with the Browser's search function.  
+>
+> ### The Content of the Tutorial
+>
 > <details>
-> <summary>📖  tell me more about the script </summary>
+> <summary>📖  tell me more about the content of the tutorial </summary>
+> 📚
+>
+> The first subsection, **Framework Overview**, may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
+>
+> The second subsection, **Framework Functions**, is rather easy to understand
+> and especially the parts about processing the command-line-options and parsing the script for help and doc information is very useful and instructive.  
+>
+> The third subsection, **User defined Functions**, is extremly easy with respect to the Git and GitHub part and rather challenging with respect to the SED and  GREP part. Both Unix command-line-utilities as well as their powerful alternative AWK are over 40 years old, but still widely used. You will probably recognize many of the same concepts in newer tools and languages.  
+>
+> The fourth subsection covers the **Main()** function and is very easy to understand.  
+>
+> And finally, there is also a section below, which contains **the whole code in text form**.  
+>
+> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]  
+> 📚
+> </details>
+>
+> ### The Tutorial
+>
+> <details>
+> <summary>📖  please click here to open the tutorial </summary>
 > 📚
 >
 > #### Framework Overview 
 > <details>
-> <summary>📖  show me the framework overview image </summary>
+> <summary>📖  show me the framework overview text and image </summary>
 > 📚
 >
-> The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities, the script is intended for. The **third part** consists of the `main()` function. The different tasks the script can be started with, are placed within mutually exclusive predicates of a `case statement`. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into a wrapper function within the first two parts. The **fourth part** consists of boilerplate code, which transform Bash in a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.  
+> The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities, the script is intended for. The **third part** consists of the `main()` function. The different tasks, the script can be started with, are placed here, within mutually exclusive predicates of a `case statement`. You will see in a minute what that means. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into wrapper functions within the first two parts. The **fourth part** consists of boilerplate code, which transforms Bash into a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.  
 >  
 > Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which show the Git status of all repositories with the command `./thisScript --task Task_3_git_status`: the shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter on thatline now checks, if the script is not sourced by another script, but run from command line and starts the main function with `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line argument `--task Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
 >  
-> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create a `--help` or `--doc` option and how options from command line calls can be extracted and used to change global variables and the control flow, as we just have seen in the last paragraph.  
+> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow, in a way we have just seen in the last paragraph.  
 >
 > ![Bash script overview][1]
 >
@@ -101,7 +122,7 @@
 > </details>
 >
 > ##### Version-, Doc- and Help Functions
-> Let us start with something easy
+>
 > <details>
 > <summary>📖  show me the functions for help-, doc-, and version infos </summary>
 > 📚
@@ -119,21 +140,13 @@
 >
 > ![AWK doc and help parser][4]
 >
-> </details>
->
-> ##### Doc- and Help Parser
-> 
-> <details>
-> <summary>📖  show me how AWK can create Bash Docs </summary>
 > 📚
->
->
 > </details>
 >
 > ##### User Interaction
 >
 > <details>
-> <summary>📖  show me how to extract command line options </summary>
+> <summary>📖  show me how to interact with the script </summary>
 > 📚
 >
 > ![ask user][5]
@@ -159,6 +172,7 @@
 >
 > ![file and directory info][6]
 >
+> 📚
 > </details>
 >
 > ##### Git and GitHub
@@ -169,6 +183,7 @@
 >
 > ![git][8]
 >
+> 📚
 > </details>
 >
 > ##### SED Substitute
@@ -179,7 +194,9 @@
 >
 > ![sed in files md][9]
 > ![sed substitute][10]
+> ![sed append url][11]
 >
+> 📚
 > </details>
 >
 > 📚
@@ -196,15 +213,17 @@
 > 📚
 > </details>
 >
+> 📚
+> </details>
 >
-> #### The whole script in text form
-> After clicking the button below the whole script opens in text form and with some Markdown syntax highlighting. You may use it to search with your Browser's search function and copy/paste whatever you need for your own scripts.  
+> ### The whole Script in text form
 >
 > <details>
-> <summary>📖  show whole script in text form </summary>
+> <summary>📖  show me the whole script in text form </summary>
 > 📚
 >
 > ```Bash
+> #!/bin/bash
 > #shellcheck disable=SC2015
 > 
 > #doc_begin---------------------------------------------------------------------
@@ -2903,9 +2922,6 @@
 > test ".$0" != ".${BASH_SOURCE[0]}" || exit 0
 > # -----------------------------------------------------------------------------
 > ```
->
-> 📚
-> </details>
 > 📚
 > </details>
 
@@ -3004,6 +3020,7 @@ qoolixiloop, 23. Nov. 2018
 [8]: pictures/git.png
 [9]: pictures/sed_in_files_md.png
 [10]: pictures/sed_substitute.png
+[11]: pictures/sed_append_url.png
 [50]: https://carbon.now.sh
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
