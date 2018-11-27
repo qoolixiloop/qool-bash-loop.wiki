@@ -164,7 +164,22 @@
 >
 > <details>
 > <summary>📖  show me how to interact with the script </summary>
-> 📚
+> 📚i
+>
+> In order to delegate the handling of user interactions to a function a mechanism to pass the user decision out a the function is needed. Bash has several mechanisms in place to pass a value from a function back to it's caller. Two of them are well known. The first is to define global variables, which is never, ever the way it should be done. The second involves so called command substituton, which has at least two disadvantages, and one of them is, that the function is run in a subshell. 
+>
+> The much better way, is passing an argument as a reference into
+the function. This means, that the function does not get the value of your
+variable but its object's memory address and the function writes directly into
+this address to change it's value. In one way or the other, this is the
+mechanism all higher level languages have in place and it even works with Bash.
+>
+> Now, let's see how that is done. First we pass a set of variable as arguments
+> to the function `ask_user() "$arg1" "$arg2" arg3`. Please notice that `arg3` has neither a $ sign nor "" quotes. That way we pass arg3's reference to the function. Inside the function we assign it with `"$3"` to a local variable I called `__in_out`. The two underscore are Phython style and shall prevent that the same name is also used outside of the function, because that wouldn't work out. 
+>
+> Since we now know the right way to get the user's decision out, let's see, what happens next. We have an `endless While-loop`, that calls the `read` command. The read command just stops the execution of the script and waits, until the user entered a string into the shell and pressed the return key. Let's assume the user, e.g, entered `a` and then pressed the return key. The value `a` gets assigned to the local variable `ANSWER`. We already know what the case statement next is doing, it is looking for the value `a` and jumps to line 38. The Bash interpreter then reaches line 42 and calls `eval __in_out='a'` and overwrites the object memory of arg3 we passed into the function. Just on a side note, instad of value `a` we could also have assigned a variable containing the value `a`, but even then the single quotation marks were needed, otherwise it would not work. We would have to write `eval __in_out "'ANSWER'"`. That's by the way a general problem with older languages like Bash. Something might work, if you know exactly how to do it, but when you don't respect its very strict syntax rules, you can try searching the internet for a useful help.
+>
+> All right, that was the first part of the tutorial. Next we are going to cover my user defined functions and learn file search and manipulation commands liek GREP and SED as well as the Git commands to save the local work and send it to the remote repositories at GitHub.
 >
 > ![ask user][5]
 >

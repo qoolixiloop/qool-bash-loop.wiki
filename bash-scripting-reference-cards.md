@@ -22,7 +22,7 @@
 > #### Table B-1. Special Shell Variables
 >
 > <details>
-> <summary>📖  shwo special shell variables </summary>
+> <summary>📖  show special shell variables </summary>
 > 📚
 >
 > Variable | Meaning 
