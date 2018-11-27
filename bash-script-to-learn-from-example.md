@@ -43,7 +43,7 @@
 >
 > The script is a work in progress and I use it to **build my web pages on GitHub**. It helps me to automate tasks that affect many files or folders in exactly the same way. Instead of clicking the same things again and again, the script asks me step by step what I want it to do, and whether I want the chosen task also to be applied to this file or that folder. This is a huge time saver when working on 30 repositories simultaneously.  
 > The main tasks I can perform are the **communication with Git and GitHub** and **pattern search and replace with SED and GREP**. Because there is a growing number of tasks in the script, a **Doc and Help function** is in place, which tells me, how to call a task and what it is doing. To make that work, I wrote a small **parser in AWK language**, that searches for the keywords help or doc and then writes out the help or doc text into the shell, which I wrote for each task. In order to have more flexibility for certain tasks, I can call the script with options and local or global variables. To make that work, I implemented a **command-line-options parser**.  
-> In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, working with **strings and substrings**, **construct, print and loop through arrays**, using **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
+> In order to make that work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, making use of **Regex** search patterns, working with **strings and cutting out substrings**, **construct, print and loop through arrays**, using **for- and while-loops**, **if- and case-statements**, user interaction with **reading and writing text from and into the shell**. But I also used some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not when it is source by another script.
 >
 > Now, I hope this was not too long to read and you are even more curious about
 > what comes in the next sections.  
@@ -55,20 +55,28 @@
 
 
 ### 📚 The Bash Script
-> All images were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]
+> This section contains images and explanations as well as the code in text form to be able to make a text search with the Browser's search function.  
+> The first subsection **Framework Overview** may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
+> The second subsection **Framework Functions** is rather easy to understand
+> and especially the parts about processing the command-line-options and parsing the script for help and doc information is very useful and instructive.  
+> The third subsection **User defined Functions** is extremly easy with respect to the Git and GitHub part and rather challenging with respect to SED and  GREP part. Both Unix command-line-utilities as well as their powerful alternative AWK are over 40 year old, but still widely used. You will recognize many of the same concepts in newer tools and languages.  
+> The fourth subsection covers the **Main()** and is very easy to understand.  
+> And finally, the fifth subsection contains **the whole code in text form**.  
+> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]
 > <details>
 > <summary>📖  tell me more about the script </summary>
 > 📚
 >
 > #### Framework Overview 
+> <details>
+> <summary>📖  show me the framework overview image </summary>
+> 📚
+>
 > The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities, the script is intended for. The **third part** consists of the `main()` function. The different tasks the script can be started with, are placed within mutually exclusive predicates of a `case statement`. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into a wrapper function within the first two parts. The **fourth part** consists of boilerplate code, which transform Bash in a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.  
 >  
 > Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which show the Git status of all repositories with the command `./thisScript --task Task_3_git_status`: the shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter on thatline now checks, if the script is not sourced by another script, but run from command line and starts the main function with `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line argument `--task Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
 >  
 > That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create a `--help` or `--doc` option and how options from command line calls can be extracted and used to change global variables and the control flow, as we just have seen in the last paragraph.  
-> <details>
-> <summary>📖  show me the framework overview image </summary>
-> 📚
 >
 > ![Bash script overview][1]
 >
@@ -81,12 +89,24 @@
 > <summary>📖  show me the framework functions </summary>
 > 📚
 > 
+> ##### Command-Line-Options extraction and processing
+>
+> <details>
+> <summary>📖  show me the command line options function </summary>
+> 📚
+>
+> ![get options function][2]
+>
+> 📚
+> </details>
+>
 > ##### Version-, Doc- and Help Functions
 > Let us start with something easy
 > <details>
-> <summary>📖  show me how to extract command line options </summary>
+> <summary>📖  show me the functions for help-, doc-, and version infos </summary>
 > 📚
 >
+> ![version doc help][2]
 >
 > 📚
 > </details>
@@ -98,16 +118,6 @@
 > 📚
 >
 >
-> </details>
->
-> ##### Command-Line-Options extraction
->
-> <details>
-> <summary>📖  show me how to extract command line options </summary>
-> 📚
->
->
-> 📚
 > </details>
 >
 > ##### Doc- and Help Parser
@@ -263,8 +273,8 @@ qoolixiloop, 23. Nov. 2018
 [//]: # (links only needed for 'qool-tmux-loop.wiki')
 
 [1]: pictures/Bash_sed_and_git_to_all_repos_overview.png
-[2]: pictures/Bash_sed_and_git_to_all_repos_func_1.png
-[3]: pictures/Bash_sed_and_git_to_all_repos_func_2.png
+[2]: pictures/get_options.png
+[3]: pictures/version_doc_ihelp.png
 [4]: pictures/Bash_sed_and_git_to_all_repos_func_3.png
 [5]: pictures/Bash_sed_and_git_to_all_repos_func_4.png
 [6]: pictures/Bash_sed_and_git_to_all_repos_func_5.png
