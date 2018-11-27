@@ -61,10 +61,10 @@
 ### 📚 The Bash Script
 > This section contains my Bash script, which I use to automate frequent tasks for building my Markdown webpages on GitHub. I made nice images of most parts of my code and added a lot of explanations. There is also a button which opens the whole code in text form. It allows to make a text search with the Browser's search function.  
 >
-> ### The Content of the Tutorial
+> ### A) The Content of the Tutorial
 >
 > <details>
-> <summary>📖  tell me more about the content of the tutorial </summary>
+> <summary>📖  A) tell me more about the content of the tutorial </summary>
 > 📚
 >
 > The first subsection, **Framework Overview**, may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
@@ -82,20 +82,20 @@
 > 📚
 > </details>
 >
-> ### The Tutorial
+> ### B) The Tutorial
 >
 > <details>
 > <summary>📖  please click here to open the tutorial </summary>
 > 📚
 >
-> #### Framework Overview 
+> #### B.I) Framework Overview 
 > <details>
 > <summary>📖  show me the framework overview text and image </summary>
 > 📚
 >
 > The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities, the script is intended for. The **third part** consists of the `main()` function. The different tasks, the script can be started with, are placed here, within mutually exclusive predicates of a `case statement`. You will see in a minute what that means. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into wrapper functions within the first two parts. The **fourth part** consists of boilerplate code, which transforms Bash into a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.  
 >  
-> Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which show the Git status of all repositories with the command `./thisScript --task Task_3_git_status`: the shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter on thatline now checks, if the script is not sourced by another script, but run from command line and starts the main function with `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line argument `--task Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
+> Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which shows the Git status of all repositories with the command `./thisScript --task Task_3_git_status` and the script looks like the one you can see below this paragraph. The shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter now checks on that line, whether the script is not sourced by another script, but run from command line and only in that case, it starts the main function with the command `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line arguments `--task` and `Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
 >  
 > That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow, in a way we have just seen in the last paragraph.  
 >
@@ -104,13 +104,13 @@
 > 📚
 > </details>
 >
-> #### The Framework Functions
+> #### B.II) The Framework Functions
 >
 > <details>
 > <summary>📖  show me the framework functions </summary>
 > 📚
 > 
-> ##### Command-Line-Options extraction and processing
+> ##### B.II.1) Command-Line-Options extraction and processing
 >
 > <details>
 > <summary>📖  show me the command line options function </summary>
@@ -121,7 +121,7 @@
 > 📚
 > </details>
 >
-> ##### Version-, Doc- and Help Functions
+> ##### B.II.2) Version-, Doc- and Help Functions
 >
 > <details>
 > <summary>📖  show me the functions for help-, doc-, and version infos </summary>
@@ -132,7 +132,7 @@
 > 📚
 > </details>
 >
-> ##### AWK Doc- and Help Parser
+> ##### B.II.3) AWK Doc- and Help Parser
 > 
 > <details>
 > <summary>📖  show me how AWK can create Bash Docs </summary>
@@ -143,7 +143,7 @@
 > 📚
 > </details>
 >
-> ##### User Interaction
+> ##### B.II.4) User Interaction
 >
 > <details>
 > <summary>📖  show me how to interact with the script </summary>
@@ -158,13 +158,13 @@
 > </details>
 > 
 >
-> #### The User defined Functions
+> #### B.III) The User defined Functions
 >
 > <details>
 > <summary>📖  show me some useful user defined functions </summary>
 > 📚
 >
-> ##### File and Directory info
+> ##### B.III.1) File and Directory info
 > 
 > <details>
 > <summary>📖  show me how to get file and directory infos </summary>
@@ -175,7 +175,7 @@
 > 📚
 > </details>
 >
-> ##### Git and GitHub
+> ##### B.III.2) Git and GitHub
 > 
 > <details>
 > <summary>📖  show me how communication with Git and Github works </summary>
@@ -186,7 +186,7 @@
 > 📚
 > </details>
 >
-> ##### SED Substitute
+> ##### B.III.3) SED Substitute
 > 
 > <details>
 > <summary>📖  show me how SED works </summary>
@@ -202,7 +202,7 @@
 > 📚
 > </details>
 >
-> #### The Main() Function 
+> #### B.IV) The Main() Function 
 >
 > <details>
 > <summary>📖  show me how to structure the tasks in the main() function </summary>
@@ -216,10 +216,10 @@
 > 📚
 > </details>
 >
-> ### The whole Script in text form
+> ### C) The whole Script in text form
 >
 > <details>
-> <summary>📖  show me the whole script in text form </summary>
+> <summary>📖  C) show me the whole script in text form </summary>
 > 📚
 >
 > ```Bash
@@ -3003,7 +3003,7 @@ this repository.
 </p>
 
 ------------------------
-qoolixiloop, 23. Nov. 2018  
+qoolixiloop, 27. Nov. 2018  
 
 
 
