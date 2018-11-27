@@ -59,8 +59,8 @@
 > The first subsection **Framework Overview** may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
 > The second subsection **Framework Functions** is rather easy to understand
 > and especially the parts about processing the command-line-options and parsing the script for help and doc information is very useful and instructive.  
-> The third subsection **User defined Functions** is extremly easy with respect to the Git and GitHub part and rather challenging with respect to SED and  GREP part. Both Unix command-line-utilities as well as their powerful alternative AWK are over 40 year old, but still widely used. You will recognize many of the same concepts in newer tools and languages.  
-> The fourth subsection covers the **Main()** and is very easy to understand.  
+> The third subsection **User defined Functions** is extremly easy with respect to the Git and GitHub part and rather challenging with respect to the SED and  GREP part. Both Unix command-line-utilities as well as their powerful alternative AWK are over 40 years old, but still widely used. You will probably recognize many of the same concepts in newer tools and languages.  
+> The fourth subsection covers the **Main()** function and is very easy to understand.  
 > And finally, the fifth subsection contains **the whole code in text form**.  
 > All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]
 > <details>
@@ -175,11 +175,12 @@
 >
 >
 > #### The whole script in text form
-> After clicking the button below the whole script opens in text form and with some Markdown syntax highlighting. You may use it to search with your Browser's search function and copy/paste whatever you need for your own scripts.  
 >
 > <details>
 > <summary>📖  show summary for arrays </summary>
 > 📚
+> After clicking the button below the whole script opens in text form and with some Markdown syntax highlighting. You may use it to search with your Browser's search function and copy/paste whatever you need for your own scripts.  
+>
 >
 >
 > 📚
@@ -275,13 +276,13 @@ qoolixiloop, 23. Nov. 2018
 [1]: pictures/Bash_sed_and_git_to_all_repos_overview.png
 [2]: pictures/get_options.png
 [3]: pictures/version_doc_ihelp.png
-[4]: pictures/Bash_sed_and_git_to_all_repos_func_3.png
-[5]: pictures/Bash_sed_and_git_to_all_repos_func_4.png
-[6]: pictures/Bash_sed_and_git_to_all_repos_func_5.png
-[7]: pictures/Bash_sed_and_git_to_all_repos_func_6.png
-[8]: pictures/Bash_sed_and_git_to_all_repos_func_7.png
-[9]: pictures/Bash_sed_and_git_to_all_repos_func_8.png
-[10]: pictures/Bash_sed_and_git_to_all_repos_func9.png
+[4]: pictures/generate_doc.png
+[5]: pictures/ask_user.png
+[6]: pictures/file_and_dir_info.png
+[7]: pictures/main.png
+[8]: pictures/git.png
+[9]: pictures/sed_in_files_md.png
+[10]: pictures/sed_substitute.png
 [50]: https://carbon.now.sh
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')

@@ -283,7 +283,7 @@ get_options() { # this function is called from main()
   #     --doc:                    to print doc info (ex. for function call)
   #     --help:                   to print help info (ex. for function call)
   #     --verbose and --debug:    to print debug info (ex. for function call)
-  #     -t and --task             to start script at task a particular task
+  #     -t and --task             to start script at a particular task
   #     -o and --output-file      to set the outputfile (ex. for global variable)
   #     -o= and --output-file=    to set the outputfile (ex. for global variable)
   #                               (not implemented, just here as examples)
