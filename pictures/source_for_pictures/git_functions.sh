@@ -9,9 +9,9 @@ git_all_steps_dirlist() {
   #     for all your directories. It uses the shell function
   #     $ git status
   #     $ git add .
-  #     $ git push
   #     $ git commit --reedit-message=HEAD   # OR
   #     $ git commit -m "some default message"
+  #     $ git push
   #
   # From git commit --help
   #   --reuse-message=<commit>
@@ -84,6 +84,10 @@ git_all_steps_dirlist() {
     /usr/bin/git add .
     
     # user interaction: 
+    #
+    # removed, same as above lines 57 to 73
+
+    # apply git commit
     /usr/bin/git commit -m "$message"
     
     # user interaction: 

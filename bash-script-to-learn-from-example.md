@@ -166,20 +166,22 @@
 > <summary>📖  show me how to interact with the script </summary>
 > 📚i
 >
-> In order to delegate the handling of user interactions to a function a mechanism to pass the user decision out a the function is needed. Bash has several mechanisms in place to pass a value from a function back to it's caller. Two of them are well known. The first is to define global variables, which is never, ever the way it should be done. The second involves so called command substituton, which has at least two disadvantages, and one of them is, that the function is run in a subshell. 
+> In order to delegate the handling of user interactions to a function, a mechanism to pass the user decision out a the function, is needed. Bash has several mechanisms in place to pass a value from a function back to its caller. Two of them are well known. The first is to define global variables, which is never, ever the way it should be done. The second involves so called command substituton, which has at least two disadvantages, and one of them is, that the function is run in a subshell.  
 >
 > The much better way, is passing an argument as a reference into
 the function. This means, that the function does not get the value of your
-variable but its object's memory address and the function writes directly into
-this address to change it's value. In one way or the other, this is the
-mechanism all higher level languages have in place and it even works with Bash.
+variable, but its object's memory address and the function writes directly into
+this address to change its value. In one way or the other, this is the
+mechanism all higher level languages have in place and it even works with Bash.  
 >
 > Now, let's see how that is done. First we pass a set of variable as arguments
-> to the function `ask_user() "$arg1" "$arg2" arg3`. Please notice that `arg3` has neither a $ sign nor "" quotes. That way we pass arg3's reference to the function. Inside the function we assign it with `"$3"` to a local variable I called `__in_out`. The two underscore are Phython style and shall prevent that the same name is also used outside of the function, because that wouldn't work out. 
+> to the function `ask_user() "$arg1" "$arg2" arg3`. Please notice that `arg3` has neither a $ sign nor is it surrounded by "" double quotes. That way we pass arg3's reference to the function. Inside the function we assign it with `"$3"` to a local variable, which I called `__in_out`. The two underscores are Phython style and shall prevent, that the same name is also used outside of the function, because that wouldn't work out.  
 >
-> Since we now know the right way to get the user's decision out, let's see, what happens next. We have an `endless While-loop`, that calls the `read` command. The read command just stops the execution of the script and waits, until the user entered a string into the shell and pressed the return key. Let's assume the user, e.g, entered `a` and then pressed the return key. The value `a` gets assigned to the local variable `ANSWER`. We already know what the case statement next is doing, it is looking for the value `a` and jumps to line 38. The Bash interpreter then reaches line 42 and calls `eval __in_out='a'` and overwrites the object memory of arg3 we passed into the function. Just on a side note, instad of value `a` we could also have assigned a variable containing the value `a`, but even then the single quotation marks were needed, otherwise it would not work. We would have to write `eval __in_out "'ANSWER'"`. That's by the way a general problem with older languages like Bash. Something might work, if you know exactly how to do it, but when you don't respect its very strict syntax rules, you can try searching the internet for a useful help.
+> Since we now know the right way to get the user's decision out, let's see, what happens next. We have an `endless While-loop`, that calls the `read` command. The read command just stops the execution of the script and waits, until the user entered a string into the shell and pressed the return key. Let's assume the user, e.g, entered `a` and then pressed the return key. The value `a` gets assigned to the local variable `ANSWER`. We already know, what the case statement is doing next, it is looking for the value `a` and therefore, it jumps to line 38. The Bash interpreter then reaches line 42 and calls `eval __in_out='a'` and overwrites the object memory of arg3 we passed into the function. After that it reaches line 47 and returns to the calling function.  
 >
-> All right, that was the first part of the tutorial. Next we are going to cover my user defined functions and learn file search and manipulation commands liek GREP and SED as well as the Git commands to save the local work and send it to the remote repositories at GitHub.
+> Just on a side note: instad of value `a` we could also have assigned a variable containing the value `a`, but even then the single quotation marks were needed, otherwise it would not work. We would have to write `eval __in_out "'ANSWER'"`. That's by the way a general problem, not only that of older languages like Bash. Something might work, if one knows exactly how to do it, but when their very strict syntax rules are not respected, one can try searching the internet for a useful help.
+>
+> All right! That went really well. We already reached the of the first part of this tutorial. Next we are going to cover my user defined functions and learn, how to get filesystem information into a variable, how to peform file search and manipulation with the commands GREP and SED as well as, how the needed Git commands are used to save all the local work and send it to the remote repositories at GitHub. 
 >
 > ![ask user][5]
 >
@@ -197,10 +199,14 @@ mechanism all higher level languages have in place and it even works with Bash.
 > 📚
 >
 > ##### B.III.1) File and Directory info
-> 
+>
 > <details>
 > <summary>📖  show me how to get file and directory infos </summary>
 > 📚
+>  
+> The image below contains three functions. The first function `load_file_vars()` serves me as a reminder, what the commands `realpath`, `dirname` and `pwd` return and how I can cut the strings to extract useful substrings. The second function `check_filelist()` shows, how to loop through a list of files, that has been passed as an argument to the function, and prints some filesystem information. The third function `check_dirlist()` does the same as the second function, but instead of a list of files, it receives a list of directories.  
+>  
+> That's it! Nothing special about that, one just needs to have an example at hand, because this stuff is needed frequently.  
 >
 > ![file and directory info][6]
 >
@@ -213,6 +219,10 @@ mechanism all higher level languages have in place and it even works with Bash.
 > <summary>📖  show me how communication with Git and Github works </summary>
 > 📚
 >
+> The function below shows, how to loop through a list of local repositories, create local snapshots of one's work and load them into the remote repositories at GitHub. On the way, one gets status information about the repositories and some user interaction is in place, to make sure, no step is done without explicit permission of the user.  
+>
+> That's it already! Nothing difficult with respect to Bash. In case you struggle with the Git commands, you might want to visit my [Git Wiki page][704] (and as always, clicking the link while pressing the Ctrl-key, in order to open the site in a new Browser tab).  
+>
 > ![git][8]
 >
 > 📚
@@ -223,6 +233,10 @@ mechanism all higher level languages have in place and it even works with Bash.
 > <details>
 > <summary>📖  show me how SED works </summary>
 > 📚
+> This is already the last subsection of the user defined functions.
+>
+>
+>
 >
 > ![sed in files md][9]
 > ![sed substitute][10]
