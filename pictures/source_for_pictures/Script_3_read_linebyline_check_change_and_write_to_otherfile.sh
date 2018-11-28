@@ -6,25 +6,25 @@
 #
 # Purpose/Learning Objectives:
 #   LO 1) Show three different ways to read from and write to a file 
-#      line by line. The file to  write to, may be temporary and later used
-#      to overwrite the read from file. Read from and write to the same file
-#      at the same time works fine with tools like SED -i.
-#   LO 2) Show three different ways on how to use read-command
-#   LO 3) Show how to define one's own file descriptors, 
-#         to tell the read-command
-#      from which file or input device to read.
-#   LO 4) Show how Bash behaves with global and local variables
-#   LO 5) Simple wa to define and to call a main() function
-#   LO 6) How to define and apply a Regex pattern
-#   LO 7) How to assign strings to an array
-#   LO 8) How to empty files
-#   LO 9) How to loop through files and lines in a file
+#      line by line. The file to write to, may be temporary and later used
+#      to overwrite the file you read from. Read from and write to the same 
+#      file at the same time works fine with tools like SED -i, which is not
+#      covered here.
+#   LO 2) Show three different ways, on how to use the read-command
+#   LO 3) Show, how to define one's own file descriptors, 
+#         to tell the read-command from which file or input device to read.
+#   LO 4) Show how Bash behaves with global and local variables.
+#   LO 5) Show a simple way, how to define and to call a main() function.
+#   LO 6) How to define and apply a Regex pattern.
+#   LO 7) How to assign strings to an array.
+#   LO 8) How to empty files.
+#   LO 9) How to loop through files and lines in a file.
 #
 # Original Purpose:
 #   Read from and write to a file line by line, in order to find the right 
 #   place to insert a new URL into a list of URL's. This task then should be
-#   applied to many webpage files in a loop.
-#   I actually implemented another solution with SED, because this task
+#   applied to many webpage files within a while-loop.
+#   But, I actually implemented another solution with SED, because this task
 #   needed some sort of look ahead mechanism.
 #-----------------------------------------------------------------------------
 
