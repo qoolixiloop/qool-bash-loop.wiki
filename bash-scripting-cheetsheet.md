@@ -23,12 +23,33 @@ coming soon
 > </details>
 
 
+### 📚 The Bash Cheet-Sheet
+>
+> <details>
+> <summary>📖  A) show me the content of the Cheet-Sheet </summary>
+> 📚
+>
+>
+> 📚
+> </details>
 
 
-
-
-
-
+### 🌎 Links
+> Please click the button below, if you would like to navigate to another page of
+this repository.
+> <details>
+> <summary> 📖 click me to see the links </summary>
+> 🌎 
+>
+> [Bash Code: Scripts to download][401]  
+> [Bash Wiki: Home][402]  
+> [Bash Wiki: Bash script to learn from example][403]  
+> [Bash Wiki: Small Bash Framework and Template][404]  
+> [Bash Wiki: Bash Reference-Cards][406]  
+> [Bash Wiki: Bash script, read from and write to file line-by-line][407]  
+>
+> 🌎 
+> </details>
 
 
 ### 💻 About me
@@ -141,6 +162,7 @@ qoolixiloop, 23. Nov. 2018
 [404]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-template
 [405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheetsheet
 [406]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-reference-cards
+[407]: https://github.com/qoolixiloop/qool-bash-loop/wiki/learn-bash-by-example,-read-from-and-write-to-files-line-by-line
 [703]: https://github.com/qoolixiloop/qool-git-loop/wiki/a-.gitignore-template
 [704]: https://github.com/qoolixiloop/qool-git-loop/wiki/commands-and-graphical-representation
 [903]: https://github.com/qoolixiloop/qool-linux-loop/wiki/sed-in-a-nutshell
