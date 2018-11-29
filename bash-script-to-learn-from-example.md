@@ -3,7 +3,7 @@
 
 
 ### 💖 Welcome Dear Friend!  
-> You are visiting the qoolixiloop **Bash Wiki**. Please read on, if you like to find out, how you can profit from it.  
+> You are visiting the qoolixiloop **Bash Wiki**. Even though this web page might look small at first sight, it contains over 5000 lines of text, code and images. Please read on, if you like to find out, how you can profit from it.  
 > Enjoy!  
 > :sparkles:
 
@@ -228,18 +228,29 @@ mechanism all higher level languages have in place and it even works with Bash.
 > 📚
 > </details>
 >
-> ##### B.III.3) SED Substitute
+> ##### B.III.3) SED File Manipulations and Substitutions
 > 
 > <details>
 > <summary>📖  show me how SED works </summary>
 > 📚
-> This is already the last subsection of the user defined functions.
->
->
->
+> This is already the last subsection of the user defined functions. At this point it is didactically useful to mention my Wiki page about [reading from and writing to files line-by-line][407]. It is a small tutorial discussing a sample script and presenting three solutions, about how to go through files line-by-line, process them and write the solution line-by-line into another file. The reason, why I did not use one of those approaches in the script of this tutorial is, because I needed some sort of look ahead to be able to decide, what to do with the current line. And that is why I used SED instead. SED has a loop over the input file already integrated and comes with some very useful options, that allow, e.g., to read from or write to a defined range of lines. This can also be combined with an extended Regex pattern to filter out lines, as well as for substitutions within a line, in which a second pattern can be applied and searched for matches. SED as well as GREP are very strong Regex tools and easy to use, if one is experienced in using Regex. But even then, one has to be very careful, when literal strings are used instead of patterns. The best way in this case is to pack the literal parts into Regex groups `( )`. Within these groups most symbols, numbers, and letters get their literal meaning back. A few exceptions remain though, like the bracket `[`, or the quotes `'` `"`, which must be escaped with a backslash `\`. This also means, that the backslash also keeps its special meaning inside Regex groups. If no Regex groups are used, nearly everything has to be escaped, in order to get the literal meaning back. In case you struggle with Regex patterns, you might also want to visit my Wiki pages about [SED][903], [GREP][905] or [AWK][303], which each have a section, in which I cover Regex in much more detail.  
+>  
+> I would like to start with a little overview of the code in the three images below. The first function `sed_in_files_md()` is used to loop through all the files, that are passed to it. It makes a backup and then starts the right function, depending on the task, that was chosen, when calling the script. The file list is assigned on **line 26** and on **line 27 to 33** the arguments for the function `sed_substitute()` and on **line 34** the argument for the function `sed_append_url()` are assigned. The function `sed_substitute()` is just a wrapper for the SED command line utility and helps me to avoid syntax errors, by assigning all the input arguments to predefined patterns. The function `sed_append_url()` adds the URL references of my newly created web pages to all the other webpages. This is handy, if I want to place links between the pages and their number is steadily growing.
+>  
+> Now, we can take a closer look at what happens in the function `sed_in_file_md()`. With **line 45 and 64**, a backup of each file is made. And with **line 40**, a temporary file is created, which we use temporarily to create the new changed file versions. It is later used to overwrite the original file and then deleted. At **line 48**, a for-loop is looping through the file list and **line 52** is checking, whether the file is indeed a file and whether it is readable. The code starting at **line 56** contained the user interaction, we already know from other fuctions and which I remove for didactical reasons. At **line 68** a case statement is checking the task option, which was given, when starting the script and after that, it is calling the right function. Finally at **line 92** the changes made on a file are printed out into the shell.  
 >
 > ![sed in files md][9]
+>
+>
+>
 > ![sed substitute][10]
+>
+> The next image shows the function `sed_apppend_url()`. The function is not easy to understand, even though it is exremely well documented. I also added search tags for it. When opening the section with the whole code in text form, the Browser can be used to search for keywords like SED or GREP and one jumps directly into the line of this function. For didactical reasons, I removed a lot of code for the image below, which is needed to catch all cases that might occur. I called them alternatives, because using the word `case` might be confusing.  
+>
+> I would like to pick out just three ranges, which might be instructive. In **line 82**, an array is filled with strings and in **line 87**, a while loop, is looping through the array. In **line 93**, we can see, that grep can not only be used for directories and files but also for single strings. Just echo the line to standard output and the pipe `|` is used to read standard output, into standard input. At **line 118** we see, how a pattern for something like `[123]:` or `[1234]:` is formulated. The first square bracket is meant to be literal and must be escaped with a backslash. The following two square brackets are used as Regex symbols, which define Regex classes. 0-9 inside a class means any digit. The following braces or curly brackets are also used as Regex symbols, which define quantifier ranges. 3,4 means, that what was mentioned directly before it, must be present exactly between tree and four times to match the pattern. In this case three or four digits. The closing square bracket with literal meaning at the end does not need to be escaped, because there is no other opening square bracket left, to build another Regex class. And a colon as last symbol has no special meaning in Regex language and does therefore, not have to be escaped. At **line 152** SED command line utility is used for the first time to not only read and search, but also write text into file. This is done with the redirection symbol `>`. The SED command appends a line to the file at a certain line number. The `-E` flag means, extended Regex shall be applied. The command is defined just above and says that at a certain line `N` the command `cmd` shall be applied for the string `text`. In this case the command is `a`, which means append.  
+>
+> That's it! We mastered the third section of this tutorial. The fourth section, which comes next, covers the main() function. With all we have learned so far, this will be a simple task.  
+>
 > ![sed append url][11]
 >
 > 📚
@@ -3111,6 +3122,7 @@ qoolixiloop, 27. Nov. 2018
 [404]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-template
 [405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheetsheet
 [406]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-reference-cards
+[407]: https://github.com/qoolixiloop/qool-bash-loop/wiki/learn-bash-by-example,-read-from-and-write-to-files-line-by-line
 [703]: https://github.com/qoolixiloop/qool-git-loop/wiki/a-.gitignore-template
 [704]: https://github.com/qoolixiloop/qool-git-loop/wiki/commands-and-graphical-representation
 [903]: https://github.com/qoolixiloop/qool-linux-loop/wiki/sed-in-a-nutshell
