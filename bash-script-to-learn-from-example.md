@@ -266,6 +266,14 @@ mechanism all higher level languages have in place and it even works with Bash.
 > <summary>📖  show me how to structure the tasks in the main() function </summary>
 > 📚
 >
+> In subsection B.I) Framework Overview, we already learned, how the data and control flow works within the main function. For didactical reasons, I removed a lot of code, but this is not an issue, because each task follows the same pattern.
+>
+> Good, then let's start taking a closer look at what I left in the function. At **line 8** `get_options` function is called. You might remember, this contains the procedure to extract the command line option from the command we used to start the script. Once this is done the global variable `START_AT_TASK` is set and the case statment at **line 13** knows at which predicate or flag it must jump. Let's assume the script was started with the option `--task Task_3_home_md` which means, that we would like to make a change in all the Wiki Home.md files. The case statment jumps to line 21 and the Bash interpreter reaches **line 24 and 25**. First a filesystem pattern is assigned to the variable `filelist_Home_md`, which is then passed as argument to the function `check_filelist`. As we saw earlier, this function prints all file names stored in the variable `filelist_Home_md`. At **line 36** the function `ask_user` is called, which halts the script and wait for the user to anwer the question asked. Let's assume, we decided we would like to move on and after assigning the global variable, with which we called the script, the Bash interpreter reaches **line 74** and calls the function `sed_in_files_md` which loops through all files and, e.g., calls the function to apply a SED search and replace task, depending on the command line option we chose, when starting the script. The bash interpreter then reaches `line 118`, leaves the case statment, and after the line that follows also the `main()` function. The programm than jumps back to the line, which called the `main()` function, checks whether `main()` returned without and then exits the script.
+>
+> That's it. You have successfully mastered one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. You probably want to have a look at the link section below or even change to one of my other repositories. You can find all the links on the Home page of this Wiki repository. If you would like to make a donation you can go to the About Me section or click the Donate Paypal button. 
+>
+> Thank you very much for reading this tutorial. I hope you enjoyed it!
+>
 > ![main function][7]
 >
 > 📚
