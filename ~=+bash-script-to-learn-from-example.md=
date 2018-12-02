@@ -1,0 +1,69 @@
+let s:so_save = &so | let s:siso_save = &siso | set so=0 siso=0
+argglobal
+setlocal fdm=manual
+setlocal fde=0
+setlocal fmr={{{,}}}
+setlocal fdi=#
+setlocal fdl=0
+setlocal fml=1
+setlocal fdn=20
+setlocal fen
+silent! normal! zE
+6,8fold
+12,16fold
+18,33fold
+35,43fold
+45,57fold
+62,63fold
+65,84fold
+92,106fold
+114,126fold
+128,143fold
+145,162fold
+164,189fold
+108,194fold
+202,215fold
+217,230fold
+237,238fold
+239,240fold
+241,242fold
+244,246fold
+247,248fold
+250,252fold
+253,254fold
+256,258fold
+259,260fold
+261,262fold
+232,270fold
+272,288fold
+300,3229fold
+299,3230fold
+294,3232fold
+3236,3248fold
+3236,3248fold
+3253,3302fold
+3305,3309fold
+3319,3331fold
+3335,3364fold
+3369,3389fold
+232
+normal! zo
+232
+normal! zc
+272
+normal! zo
+294
+normal! zo
+299
+normal! zo
+3369
+normal! zo
+let s:l = 279 - ((3 * winheight(0) + 16) / 33)
+if s:l < 1 | let s:l = 1 | endif
+exe s:l
+normal! zt
+279
+normal! 01142|
+let &so = s:so_save | let &siso = s:siso_save
+doautoall SessionLoadPost
+" vim: set ft=vim :
