@@ -30,6 +30,10 @@ coming soon
 > 📚
 >
 >
+> | Topic                        | Link
+> | :--------------------------- | :---------------- |   
+> coming soon, in the meantime please just browse my repositories on your own |  
+>
 > 📚
 > </details>
 

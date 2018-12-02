@@ -10,8 +10,97 @@ coming soon
 
 
 ### ⏳ TL;DR 
-> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a good example script at one's fingertips. For all those not like Sheldon Cooper this Wiki page might be a real game changer.  
+> Usually, Bash is only one of many programming languages Linux professionals use. Especially, if only used from time to time, switching to it again is easy, if one either has an eidetic memory or a **simple and stable Framework with Template** at one's fingertips. For all those not like BBT's Sheldon Cooper, this Wiki page might be a real game changer.  
+>
+> <details>
+> <summary> 📖  show more about the content of this site </summary>
+> ⏳
+>
+> #### Why should one use a BASH simple Framework with Template 
+>
+> <details>
+> <summary> 📖  show me the reason for this approach </summary>
+> ⏳
+> A simple framework with template simply means, that one follows some **predefined rules**, when writing one's software and the template probably already contains some useful **helper functions**. Some might think, that following no rules at all, may be better, than following some set of complicated or even useless rules. There is no argument against that notion, which is why I use a set of simple rules, which I found to be useful in other languages like Python, Java, C or VBA and also like to have in my Bash scripts. I used this template to write the script, which helps me to build the GitHub repositories, by automating my communiation with **Git and GigHub** as well as by automating those changes, which affect many webpages, with the help of a SED wrapper function. There is also an [extensive tutorial][] dedicated to this script. It's code as well as the code for this template can be [downloaded here][].  
+>
+> **Some of the main points are:** the script shall have a **predefined structure**, there is a place for template- or helper functions, a place to source other scripts, and one to write one's own user defined functions for the tasks and objectives the script shall fulfill. Everything is **well commented** and optimally, it also has a `--help` option to inform about how to call the different tasks, the script can perform. There shall be **no loose code**, everything is packed into functions and there is a **`main()`** function, to call these functions sequentially.** Local variables** are  preferred. Global variables are only used, if absolutey necessary and all shall be declared at the same place. If necessary one can use global variables, that are passed to the script, when starting it from the command line. But inside the `main()` function, they are assigned to local variables. Whenever a function needs variables from outside, they are passed to it as **input arguments**. If one needs a return value from a function, one preferably passes an **argument as a reference** to the function, and the function overwrites the memory of the corresponding object. The only code, which is executed outsid of a function is the `main()` function itself. But similar to Python, there is **Boilerplate code** in place, which ensures that the `main()` function is only called, when the script is executed from command line, and not if it is sourced.  
+>
+> The next section [The Bash Template][] follows these rules and additionally provides many useful helper- or template function, which I termed **framework functions**.  
+>
+> ⏳
+> </details>
+> #### Why it makes sense using a huge Bash script 
+>
+> <details>
+> <summary> 📖  show me the reason for a one big script </summary>
+> ⏳
+>
+> A general problem when learning a language, e.g. with YouTube videos, is that one is suddenly drawn into the details and **the big pitcure** fades away. This is mainly the reason, why I wanted a **simple framework** containing a **main() function**, that is called, when the script is executed, and which is used to call all the functions, that are defined in the same script. That's nothing new, most languages are naturally designed to do it that way. What is less known, is that **like in Python**, a simple two liner is enough to make that also work in Bash scripts.  
+>
+> The main problem with **huge scripts** though, is that they are not easy to scroll. An effective solution to that, and with the nice side effect of always having the big picture back with one keystroke, is to use **folding**. Folding allows to switch between the different levels of detail and it is also the way, I am going to present the text and code on my web pages. At one click the big picture is shown and with another click one digs deeper into the details.  
+> ⏳
+> </details>
+>
+> #### How the code is presented to work as a reference
+>
+> <details>
+> <summary> 📖  show me the website's main objective </summary>
+> ⏳
+>
+> The main objective is to present Bash code in such a way, that it naturally becomes your personal first choice to visit this page, when a specific question arises, about how to do things, you probably already struggled once in the past. For that reason, I decided to use **nicely highlighted pictures of my Bash code**, to make it easy to read. And because code is usually not easy to read, there is a lot of **help text**, describing what the script, its functions and the used language constructs do. To allow you to use the **Browser's search function**, the whole code is also available here with search tags in its original text form.  
+> ⏳
+> </details>
+>
+> ⏳
+>
+> </details>
 
+
+### 📚 The Bash Template
+> This section contains my Bash Template, which I use for bigger tasks like building my Markdown webpages on GitHub. I made nice images of most parts of my code and added a lot of explanations. There is also a button which opens the whole code in text form. It allows to make a text search with the Browser's search function.  
+>
+> ### A) The Content of the Tutorial
+>
+> <details>
+> <summary>📖  A) tell me more about the content of the tutorial </summary>
+> 📚
+>
+> The first subsection, **Framework Overview**, may be quite challenging. It contains lots and lots of useful information, which is also applicable for many other programming languages.  
+>
+> The second subsection, **Framework Functions**, is rather easy to understand
+> and especially the parts about processing the command-line-options and parsing the script for help and doc information is very useful and instructive.  
+>
+> The third subsection covers the **Main()** function and is very easy to understand.  
+>
+> And finally, there is also a section below, which contains **the whole code in text form**.  
+>
+> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]  
+> 📚
+> </details>
+>
+> ### B) The Tutorial
+>
+> <details>
+> <summary>📖  please click here to open the tutorial </summary>
+> 📚
+>
+> #### B.I) Framework Overview 
+> <details>
+> <summary>📖  show me the framework overview text and image </summary>
+> 📚
+>
+> The framework is divided into four parts. The **first part** consitsts of framework related functions, which are some kind of helper functions to provide basic functionalities for many scripts. The **second part** consists of sourced scripts, global variables and user related functions, which are very specific for each script and provide those functionalities, the script is intended for. The **third part** consists of the `main()` function. The different tasks, the script can be started with, are placed here, within mutually exclusive predicates of a `case statement`. You will see in a minute what that means. All the specific task related functions are called here, whereas built-in shell commands are usually not directly called here, but put into wrapper functions within the first two parts. The **fourth part** consists of boilerplate code, which transforms Bash into a language similar to Python, because this code line starts the `main()` function only, if the script is executed directly and not if it is sourced by another script.  
+>  
+> Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which shows the Git status of all repositories with the command `./thisScript --task Task_3_git_status` and the script looks like the one you can see below this paragraph. The shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter now checks on that line, whether the script is not sourced by another script, but run from command line and only in that case, it starts the main function with the command `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line arguments `--task` and `Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
+>  
+> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow, in a way we have just seen in the last paragraph.  
+>
+> ![Bash script overview][1]
+>
+> 📚
+> </details>
+>
+> #### B.II) The Framework Functions
 
 
 
