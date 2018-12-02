@@ -45,44 +45,46 @@ function main() {
       fi
       echo "--------------------------------------------------------------"
       
-      # b.) give in the two variables TODO:
+      # b.) GLOBAL variable from command line:
       #shellcheck disable=2153
-      local rng="$RANGE"
+      local commandLineOptions="$COMMAND_LINE_OPTIONS"
       #shellcheck disable=2153
-      local pat="$PATTERN"
+      local separator="$SEPARATOR"
       #shellcheck disable=2153
-      local searchpat="$SEARCH"
+      local addressRange="$ADDRESS_RANGE"
       #shellcheck disable=2153
-      local repl="$REPLACE"
+      local regexRange="$REGEX_RANGE"
       #shellcheck disable=2153
-      local opt="$OPTIONS"
+      local commandOptions="$COMMAND_OPTIONS"
       #shellcheck disable=2153
-      local sep="$SEPARATOR"
+      local substituteSearch="$SUBSTITUTE_SEARCH"
       #shellcheck disable=2153
-      local appurl="$APPENDURL"
-      echo "--$LINENO range: $rng";
-      echo "--$LINENO pattern: $pat";
-      echo "--$LINENO search: $searchpat";
-      echo "--$LINENO replace: $repl";
-      echo "--$LINENO options: $opt";
-      echo "--$LINENO separator: $sep";
-      echo "--$LINENO appendurl: $appurl";
-
+      local substituteReplace="$SUBSTITUTE_REPLACE"
+      #shellcheck disable=2153
+      local appendurl="$APPENDURL"
+      echo "--$LINENO commandLineOptions: $commandLineOptions"
+      echo "--$LINENO separator: $separator"
+      echo "--$LINENO addressRange: $addressRange"
+      echo "--$LINENO regexRange: $regexRange"
+      echo "--$LINENO commandOptions: $commandOptions"
+      echo "--$LINENO substituteSearch: $substituteSearch"
+      echo "--$LINENO substituteReplace: $substituteReplace"
+      echo "--$LINENO appendurl: $appendurl";
+      
       # c.) apply sed to filelist_Home_md 
       #     for each file change the diff will be printed
       #     after every diff there is a user interaction
       local dirbak_Home_md=./bak_Home_md/
       if ! sed_in_files_md "$filelist_Home_md" "$dirbak_Home_md" \
-        "$rng" "$pat" "$searchpat" "$repl" "$opt" "$sep" \
-        "$appurl"; then
+        "$commandLineOptions" "$separator" "$addressRange" "$regexRange" \
+        "$commandOptions" "$substituteSearch" "$substituteReplace" \
+        "$appendurl"; then
         echo "exit: $LINENO"; exit 1 
       fi
-
 
       # and l eave (;;)  or  move on (;&)
       ;;
 
-      
     #doc_begin_main----------Task_4_git_all_steps------------------------------
     # -------------------------------------------------------------------------
     # Task_4_git_all_steps: 
