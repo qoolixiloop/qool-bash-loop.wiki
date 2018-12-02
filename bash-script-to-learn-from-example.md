@@ -27,7 +27,7 @@
 > In order to make all this work, I used all the usual language constructs, like **reading, writing, searching, replacing or deleting text** in files, making use of **Regex** search patterns, working with **strings and cutting out substrings**, as well as the shell's data structure to **construct, print and loop through arrays**, using **for- and while-loops**, as well as **if- and case-statements**, and implemented many user interactions by **reading and writing text from and into the shell**. But I also implemented some less known components offered by shell scripting languages, like **passing and returning function arguments as a reference** instead of passing them as a value, as well as making the script **only call the main() function when it is exectuted**, but not, when it is sourced by another script.  
 >
 > Now, I hope this was not too long to read and you are even more curious about
-> what comes in the next sections.  
+> what comes in the next section [The Bash Script][51].  
 > ⏳
 > </details>
 >
@@ -37,7 +37,7 @@
 > <summary> 📖  show me the website's main objective </summary>
 > ⏳
 >
-> The main objective is to present Bash code in such a way, that it naturally becomes your personal first choice to visit this page, when a specific question arises, about how to do things, you probably already struggled once in the past. For that reason, I decided to use **nicely highlighted pictures of my Bash code**, to make it easy to read. And because code is usually not easy to read, there is a lot of **help text**, describing what the script, its functions and the used language constructs do. To allow you to use the **Browser's search function**, the whole code is also available here with search tags in its original text form.  
+> The main objective is to present Bash code in such a way, that it naturally becomes your personal first choice to visit this page, when a specific question arises, about how to do things, you probably already struggled once in the past. For that reason, I decided to use **nicely highlighted pictures of my Bash code**, to make it easy to read. And because code is usually not easy to read, there is a lot of **help text**, describing what the script, its functions and the used language constructs do. To allow you to use the **Browser's search function**, the whole code is also available here in its original text form.  
 > ⏳
 > </details>
 >
@@ -97,7 +97,7 @@
 >  
 > Now, this is a **very important** paragraph, because it explains what happens, when the script is called from command line, i.e. the data and control flow through the script. Lets assume we want to execute the task, which shows the Git status of all repositories with the command `./thisScript --task Task_3_git_status` and the script looks like the one you can see below this paragraph. The shell reads **line 1** and sees the so called shebang containing Bash, and starts the Bash interpreter. The Bash interpreter now reads line by line, it ignores empty lines and comments and sees the function definitions between **line 25 and 37** which it reads from the harddisk into memory. Then it reaches **line 65 to 69** and if there were other scripts to source or global variables, it would load them into memory. Then it reads the **lines 70 to 197**, sees the function definitions, and loads them into memory, until it reaches **line 198**. Up to now, nothing has been executed, and the Bash interpreter now checks on that line, whether the script is not sourced by another script, but run from command line and only in that case, it starts the main function with the command `main "$@"`. Because of the "$@", it passes all the command line arguments to it. Now, the execution of main starts at **line 99**. The Bash interpreter then reaches **line 115** and sees the framework function `get_options "$@"`, jumps to **line 33** and passes all command line arguments to the function. Inside `get_options()` the command line arguments `--task` and `Task_3_git_status` are check against some logic, which will be discussed in the next section and sets the global variable `START_AT_TASK` equal to `Task_3_git_status`. After that the Bash interpreter jumps back to **line 115** and goes on, until it reaches **line 147**. The case statement now checks what value was assigned to the global variable `START_AT_TASK`, sees `Task_3_git_status` and jumps to **line 163**. Between **line 163 and 164** there is, which we will see later, some code to load the repository names, ask the the user whether he wants to apply the task to the next repository and then jumps to **line 88** and executes the function `git_status_dirlist "$all_repos"`. Inside the function there is some user interaction and the function `git status repository` is called in a loop for all repositories. When finished the Bash interpreter jumps to **line 164** and moves on in the same manner until it sees a `;;` or the user tells it to stop. At that point the Bash interpreter jumps to **line 199** and leaves the script.  
 >  
-> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow, in a way we have just seen in the last paragraph.  
+> That's it! The next section discusses the framework related functions. You are going to learn, how AWK can be used to create and make a `--help` or `--doc` option work and I am going to show you, how options from command line calls can be extracted and used to change global variables as well as to change the control flow in a way, we have just seen in the last paragraph.  
 >
 > ![Bash script overview][1]
 >
@@ -168,20 +168,16 @@
 >
 > In order to delegate the handling of user interactions to a function, a mechanism to pass the user decision out a the function, is needed. Bash has several mechanisms in place to pass a value from a function back to its caller. Two of them are well known. The first is to define global variables, which is never, ever the way it should be done. The second involves so called command substituton, which has at least two disadvantages, and one of them is, that the function is run in a subshell.  
 >
-> The much better way, is passing an argument as a reference into
-the function. This means, that the function does not get the value of your
-variable, but its object's memory address and the function writes directly into
-this address to change its value. In one way or the other, this is the
-mechanism all higher level languages have in place and it even works with Bash.  
+> The much better way, is passing an argument as a reference into the function. This means, that the function does not get the value of your variable, but its object's memory address and the function writes directly into this address to change its value. In one way or another, this is the mechanism all higher level languages have in place and it even works with Bash.  
 >
 > Now, let's see how that is done. First we pass a set of variable as arguments
-> to the function `ask_user() "$arg1" "$arg2" arg3`. Please notice that `arg3` has neither a $ sign nor is it surrounded by "" double quotes. That way we pass arg3's reference to the function. Inside the function we assign it with `"$3"` to a local variable, which I called `__in_out`. The two underscores are Phython style and shall prevent, that the same name is also used outside of the function, because that wouldn't work out.  
+> to the function `ask_user() "$arg1" "$arg2" arg3`. Please notice that `arg3` has neither a $ sign nor is it surrounded by `""` double quotes. That way we pass `arg3`'s reference to the function. Inside the function we assign it with `"$3"` to a local variable, which I called `__in_out`. The two underscores are Phython style and shall prevent, that the same name is also used outside of the function, because that wouldn't work out.  
 >
 > Since we now know the right way to get the user's decision out, let's see, what happens next. We have an `endless While-loop`, that calls the `read` command. The read command just stops the execution of the script and waits, until the user entered a string into the shell and pressed the return key. Let's assume the user, e.g, entered `a` and then pressed the return key. The value `a` gets assigned to the local variable `ANSWER`. We already know, what the case statement is doing next, it is looking for the value `a` and therefore, it jumps to line 38. The Bash interpreter then reaches line 42 and calls `eval __in_out='a'` and overwrites the object memory of arg3 we passed into the function. After that it reaches line 47 and returns to the calling function.  
 >
 > Just on a side note: instad of value `a` we could also have assigned a variable containing the value `a`, but even then the single quotation marks were needed, otherwise it would not work. We would have to write `eval __in_out "'ANSWER'"`. That's by the way a general problem, not only that of older languages like Bash. Something might work, if one knows exactly how to do it, but when their very strict syntax rules are not respected, one can try searching the internet for a useful help.
 >
-> All right! That went really well. We already reached the of the first part of this tutorial. Next we are going to cover my user defined functions and learn, how to get filesystem information into a variable, how to peform file search and manipulation with the commands GREP and SED as well as, how the needed Git commands are used to save all the local work and send it to the remote repositories at GitHub. 
+> All right! That went really well. We already reached the end of the first part of this tutorial. Next we are going to cover my user defined functions and learn, how to get filesystem information into a variable, how to peform file search and manipulation with the commands GREP and SED as well as, how the needed Git commands are used to save all the local work and send it to the remote repositories at GitHub. 
 >
 > ![ask user][5]
 >
@@ -274,13 +270,13 @@ mechanism all higher level languages have in place and it even works with Bash.
 > <summary>📖  show me how to structure the tasks in the main() function </summary>
 > 📚
 >
-> In subsection B.I) Framework Overview, we already learned, how the data and control flow works within the main function. For didactical reasons, I removed a lot of code, but this is not an issue, because each task follows the same pattern.
+> In subsection B.I) Framework Overview, we already learned, how the data and control flow works within the main function. For didactical reasons, I removed a lot of code, but this is not an issue, because each task follows the same pattern.  
 >
-> Good, then let's start taking a closer look at what I left in the function. At **line 8** `get_options` function is called. You might remember, this contains the procedure to extract the command line option from the command we used to start the script. Once this is done the global variable `START_AT_TASK` is set and the case statment at **line 13** knows at which predicate or flag it must jump. Let's assume the script was started with the option `--task Task_3_home_md` which means, that we would like to make a change in all the Wiki Home.md files. The case statment jumps to **line 21** and then the Bash interpreter reaches **line 24 and 25**. First a filesystem pattern is assigned to the variable `filelist_Home_md`, which is then passed as argument to the function `check_filelist`. As we saw earlier, this function prints all file names stored in the variable `filelist_Home_md`. At **line 36** the function `ask_user` is called, which halts the script and wait for the user to anwer the question asked. Let's assume, we decided, we would like to move on with the task and after assigning the global variables, with which we called the script, the Bash interpreter reaches **line 77** and calls the function `sed_in_files_md`, which loops through the files in the variable `filelist_Home_md` and, e.g., calls the function to apply a SED search and replace task, depending on the command line option we chose, when starting the script. The bash interpreter then reaches **line 120**, leaves the case statment, and after the line that follows, also the `main()` function. The programm then jumps back to the line, which called the `main()` function, checks whether `main()` returned without an error and then exits the script.
+> Good, then let's start taking a closer look at what I left in the function. At **line 8** `get_options` function is called. You might remember, this contains the procedure to extract the command line option from the command we used to start the script. Once this is done the global variable `START_AT_TASK` is set and the case statment at **line 13** knows at which predicate or flag it must jump. Let's assume the script was started with the option `--task Task_3_home_md` which means, that we would like to make a change in all the Wiki Home.md files. The case statment jumps to **line 21** and then the Bash interpreter reaches **line 24 and 25**. First a filesystem pattern is assigned to the variable `filelist_Home_md`, which is then passed as argument to the function `check_filelist`. As we saw earlier, this function prints all file names stored in the variable `filelist_Home_md`. At **line 36** the function `ask_user` is called, which halts the script and wait for the user to anwer the question asked. Let's assume, we decided, we would like to move on with the task and after assigning the global variables, with which we called the script, the Bash interpreter reaches **line 77** and calls the function `sed_in_files_md`, which loops through the files in the variable `filelist_Home_md` and, e.g., calls the function to apply a SED search and replace task, depending on the command line option we chose, when starting the script. The bash interpreter then reaches **line 120**, leaves the case statment, and after the line that follows, also the `main()` function. The programm then jumps back to the line, which called the `main()` function, checks whether `main()` returned without an error and then exits the script.  
 >
-> That's it, congratulations! You have successfully mastered one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the link section below or even visit one of my other repositories. You can find all the links on the Home page of this Wiki repository. If you would like to make a donation you can go to the About Me section or click the Donate Paypal-button. 
+> That's it, congratulations! You have successfully mastered one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button.  
 >
-> Thank you very much for reading this tutorial. I hope you enjoyed it!
+> Thank you very much for reading this tutorial. I hope you enjoyed it!  
 >
 > ![main function][7]
 >
@@ -3329,6 +3325,10 @@ qoolixiloop, 2. Dec. 2018
 [11]: pictures/sed_wrapper_part2.png
 [12]: pictures/sed_append_url.png
 [50]: https://carbon.now.sh
+[51]: #-the-bash-script
+[52]: #-links
+[53]: #-about-me
+
 
 [//]: # (github.com links of 'Code: README.md' and 'Wiki: Home.md')
 
