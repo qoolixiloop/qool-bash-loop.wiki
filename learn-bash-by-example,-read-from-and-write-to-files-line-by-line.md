@@ -18,9 +18,9 @@ read from and write to file line by line </h2>
 >
 > #### What the script is used for and what can be learned from it
 >
-> The image below shows the learning objectives I defined for my example script. Nearly all comments within the script start with the indication, which learning objective the comment and the code below it covers.  
+> The image below shows the learning objectives, I defined for my example script. Nearly all comments within the script start with a declaration of the form `LO x)`, indicating which learning objective is covered by the comment and by the code below it.  
 >
-> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]  
+> All images in these sections were made with a Vim Plugin, that sends the code to [Carbon.Now.Sh][50]  
 >
 > In order to be able to also use the Browser's search functionality, I also added the whole script in text form.  
 >
@@ -32,7 +32,7 @@ read from and write to file line by line </h2>
 
 
 ### 📚 The Bash Script
-> This section contains my Bash script, which I used to test out the defined learning objectives. After reading this tutorial, you will have a reference, to which you can come back to, whenever you want to know, how you can **manipulate files line by line**, use **Regex search patterns** or define your own **file descriptors**.  In case you are especially interested in Regex search and file manipulation commands, you might want to visit my Wiki pages about command-line utilities [SED][903] and [GREP][905]. They both contain an in-depth section about Regex rules, and how to apply them to the commands.  
+> This section contains my Bash script, which I used to test out the defined learning objectives. After reading this tutorial, you will have a reference, to which you can come back to, whenever you want to know, how you can do work on files **line by line**, use **Regex search patterns** or define your own **file descriptors**.  In case you are especially interested in Regex search and file manipulation commands, you might want to visit my Wiki pages about command-line utilities [SED][903] and [GREP][905] of my [Linux Wiki][902]. They both contain an in-depth section about Regex rules, and how to apply them to the commands.  
 >
 > #### A) The Content of the Tutorial
 >
