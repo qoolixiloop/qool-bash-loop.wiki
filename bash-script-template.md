@@ -73,7 +73,7 @@
 >
 > And finally, there is also a section below, which contains **the whole code in text form**.  
 >
-> All images in this sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]  
+> All images in these sections were made with a Vim Plugin that sends the code to [Carbon.Now.Sh][50]  
 > 📚
 > </details>
 >
@@ -172,7 +172,7 @@
 >
 > Just on a side note: instad of value `a` we could also have assigned a variable containing the value `a`, but even then the single quotation marks were needed, otherwise it would not work. We would have to write `eval __in_out "'ANSWER'"`. That's by the way a general problem, not only that of older languages like Bash. Something might work, if one knows exactly how to do it, but when their very strict syntax rules are not respected, one can try searching the internet for a useful help.
 >
-> All right, that's it, congratulation! That went really well. We already reached the end of one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Donate Paypal-button. 
+> All right, that's it, congratulation! That went really well. We already reached the end of one of the most informative and comprehensive free tutorials about Bash scripting, that can be found on the internet. After a short break, you probably also want to have a look at the [link section][52] below or even visit one of my other repositories. You can find all the links on the [Home page][402] of this Wiki repository. If you would like to make a donation you can go to the [About Me][53] section or click the Paypal Donate-button. 
 >
 > Thank you very much for reading this tutorial. I hope you enjoyed it!
 >
