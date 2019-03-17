@@ -1,5 +1,5 @@
 <h1 align="center"> qool-bash-loop.wiki </h1>
-<h2 align="center"> 'BASH' Cheet-Sheet and how to use this Shell-and-Command-Language efficiently </h2>
+<h2 align="center"> 'BASH' Cheat-Sheet and how to use this Shell-and-Command-Language efficiently </h2>
 coming soon
 
 
@@ -11,22 +11,22 @@ coming soon
 
 
 ### ⏳ TL;DR 
-> Usually, **Bash** is only one of many programming languages Linux professionals use. Especially, if it is used only from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Cheet-Sheet** at one's fingertips. Please click the button below to learn, how this Cheet-Sheet works.  
+> Usually, **Bash** is only one of many programming languages Linux professionals use. Especially, if it is used only from time to time, switching to it again is easy, if one either has an eidetic memory or a good **Cheat-Sheet** at one's fingertips. Please click the button below to learn, how this Cheat-Sheet works.  
 >
 > <details>
 > <summary> 📖  show me the learning objective of this web page </summary>
 > ⏳
 >
-> There are already a lot of resources about Bash available. Even my own Wiki pages already cover nearly everything one normally finds on a Cheet-Sheet for Bash. But instead of presenting a summary here, I give you a table with links to resources within my repositories as well as some useful links to other web pages. The table is shown in the following section.  
+> There are already a lot of resources about Bash available. Even my own Wiki pages already cover nearly everything one normally finds on a Cheat-Sheet for Bash. But instead of presenting a summary here, I give you a table with links to resources within my repositories as well as some useful links to other web pages. The table is shown in the following section.  
 >
 > ⏳
 > </details>
 
 
-### 📚 The Bash Cheet-Sheet
+### 📚 The Bash Cheat-Sheet
 >
 > <details>
-> <summary>📖  A) show me the content of the Cheet-Sheet </summary>
+> <summary>📖  A) show me the content of the Cheat-Sheet </summary>
 > 📚
 >
 >
