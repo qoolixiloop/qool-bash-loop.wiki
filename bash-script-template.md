@@ -1250,7 +1250,7 @@ this repository.
 > [Bash Code: Scripts to download][401]  
 > [Bash Wiki: Home][402]  
 > [Bash Wiki: Learning Bash from example][403]  
-> [Bash Wiki: Bash Cheet-Sheet][405]  
+> [Bash Wiki: Bash Cheat-Sheet][405]  
 > [Bash Wiki: Bash Reference-Cards][406]  
 >
 > 🌎 
@@ -1371,11 +1371,11 @@ qoolixiloop, 2. Dec. 2018
 
 [//]: # (github.com links of all other 'Wiki: pages.md')
 
-[303]: https://github.com/qoolixiloop/qool-awk-loop/wiki/awk-cheet-sheet
+[303]: https://github.com/qoolixiloop/qool-awk-loop/wiki/awk-cheat-sheet
 [304]: https://github.com/qoolixiloop/qool-awk-loop/wiki/bash-script-with-awk-to-learn-from-example
 [403]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-to-learn-from-example
 [404]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-script-template
-[405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheetsheet
+[405]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-cheatsheet
 [406]: https://github.com/qoolixiloop/qool-bash-loop/wiki/bash-scripting-reference-cards
 [703]: https://github.com/qoolixiloop/qool-git-loop/wiki/a-.gitignore-template
 [704]: https://github.com/qoolixiloop/qool-git-loop/wiki/commands-and-graphical-representation
@@ -1388,7 +1388,7 @@ qoolixiloop, 2. Dec. 2018
 [1004]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-paypal-button
 [1005]: https://github.com/qoolixiloop/qool-markdown-loop/wiki/add-images
 [1303]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/pair-programming-with-tmate
-[1304]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/tmux-cheet-sheet
+[1304]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/tmux-cheat-sheet
 [1305]: https://github.com/qoolixiloop/qool-tmux-loop/wiki/tmux-start-up-script
 [1503]: https://github.com/qoolixiloop/qool-.vimrc-loop/wiki/My-.vimrc-configruation-file-explained-in-detail
 
